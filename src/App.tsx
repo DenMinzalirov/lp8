@@ -62,7 +62,8 @@ const App: React.FC = () => {
       if (!target) return;
       const buttonEl = (target as any).closest ? (target as HTMLElement).closest('#win-button-modal') : null;
       const popupBtnEl = (target as any).closest ? (target as HTMLElement).closest('a.popup__btn_finished') : null;
-      if (buttonEl || popupBtnEl) {
+      const popupBtnFinalEl = (target as any).closest ? (target as HTMLElement).closest('a.popup__btn_final') : null;
+      if (buttonEl || popupBtnEl || popupBtnFinalEl) {
         event.preventDefault?.();
         event.stopPropagation?.();
         dispatchBonus();
@@ -90,15 +91,18 @@ const App: React.FC = () => {
     const button = document.getElementById('win-button-modal');
     const anchor = document.getElementById('install_button');
     const popupBtn = document.querySelector('a.popup__btn_finished');
+    const popupBtnFinal = document.querySelector('a.popup__btn_final');
     if (button) button.addEventListener('click', handleDirectButtonClick as EventListener);
     if (anchor) anchor.addEventListener('click', handleAnchorClick as EventListener);
     if (popupBtn) popupBtn.addEventListener('click', handlePopupButtonClick as EventListener);
+    if (popupBtnFinal) popupBtnFinal.addEventListener('click', handlePopupButtonClick as EventListener);
 
     return () => {
       document.removeEventListener('click', handleDelegatedClick as EventListener, true);
       if (button) button.removeEventListener('click', handleDirectButtonClick as EventListener);
       if (anchor) anchor.removeEventListener('click', handleAnchorClick as EventListener);
       if (popupBtn) popupBtn.removeEventListener('click', handlePopupButtonClick as EventListener);
+      if (popupBtnFinal) popupBtnFinal.removeEventListener('click', handlePopupButtonClick as EventListener);
     };
   }, []);
 
